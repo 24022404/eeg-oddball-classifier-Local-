@@ -1,0 +1,44 @@
+1, Target Trial và Frequent Trial trong Paradigm Oddball
+Giáo viên đọc một danh sách gồm nhiều tên học sinh (frequent trial).
+Khi giáo viên đọc đến tên bạn (target trial), bạn phải giơ tay lên.
+
+2, Oddball paradigm
+Oddball paradigm là mô hình thí nghiệm trong đó các kích thích hiếm (target) được trộn lẫn 
+với các kích thích phổ biến (frequent) để nghiên cứu phản ứng của não bộ.
+
+3, Giá trị gia tăng
+Là lợi ích thêm mà một phương pháp mới mang lại so với cách cũ.
+Ví dụ: Thêm camera lùi giúp lái xe an toàn hơn, đó là giá trị gia tăng.
+
+4, HMM (Hidden Markov Model):
+Là mô hình dự đoán trạng thái ẩn dựa trên chuỗi quan sát.
+Ví dụ: Đoán thời tiết (nắng/mưa) chỉ dựa vào việc thấy người mang ô hay không.
+
+5, HMM timeseries:
+Là chuỗi dữ liệu theo thời gian được phân tích bằng HMM để tìm ra các trạng thái ẩn.
+Ví dụ: Theo dõi nhịp tim liên tục để phát hiện khi nào bạn đang ngủ, tỉnh, hay tập 
+thể dục (các trạng thái ẩn).
+
+7, MNE Python
+Đây là thư viện mạnh để xử lý, phân tích và trực quan hóa dữ liệu EEG/MEG.
+Ví dụ: Dùng MNE để đọc file EEG, lọc tín hiệu, tách các trial, v.v.
+
+8, OSL-ephys:
+Thư viện này hỗ trợ tiền xử lý và phân tích dữ liệu điện sinh lý (EEG/MEG), giúp tự 
+động hóa nhiều bước như loại nhiễu, chuẩn hóa dữ liệu.
+
+9, OSL-dynamics (cho phần extra credit):
+Thư viện này dùng để phân tích động học não bộ, đặc biệt là mô hình hóa chuỗi 
+thời gian bằng HMM.
+Ví dụ: Dùng OSL-dynamics để phát hiện các trạng thái não bộ ẩn từ dữ liệu EEG liên tục.
+
+10, EEG (Electroencephalography) 
+là phương pháp ghi lại hoạt động điện của não bằng các điện cực đặt trên da đầu. 
+EEG giúp theo dõi sóng não để nghiên cứu các quá trình nhận thức, phát hiện bệnh lý 
+thần kinh, v.v.
+
+11, Oddball EEG 
+là thí nghiệm EEG sử dụng mô hình oddball paradigm. Trong đó, người tham gia được 
+trình bày xen kẽ các kích thích phổ biến (frequent trials) và kích thích hiếm (target trials). 
+Mục tiêu là ghi lại và phân tích phản ứng của não bộ khi phát hiện kích thích hiếm, thường để 
+nghiên cứu các quá trình chú ý, nhận thức hoặc phát hiện bất thường trong hoạt động não.

@@ -1,0 +1,85 @@
+eeg-oddball-classification/
+│
+├── data/                           # Dữ liệu EEG
+│   ├── raw/                        # Dữ liệu thô từ ≥5 subjects
+│   │   ├── subject_01.fif
+│   │   ├── subject_02.fif
+│   │   └── ...
+│   ├── processed/                  # Dữ liệu sau preprocessing
+│   │   ├── subject_01_clean.fif
+│   │   └── ...
+│   └── features/                   # Features đã trích xuất
+│       ├── basic_features.csv      # P300, ERP features
+│       ├── hmm_features.csv        # HMM features (Extra Credit)
+│       └── combined_features.csv   # Tất cả features
+│
+├── src/                            # Source code chính
+│   │
+│   ├── 01_preprocessing.py         # [SIGNAL PREPROCESSING LEAD]
+│   │   # - Load dữ liệu oddball từ ≥5 subjects (MNE)
+│   │   # - Bandpass filter 0.5-40 Hz (MNE)
+│   │   # - ICA loại bỏ artifacts: eye blinks, muscle (MNE + OSL-ephys)
+│   │   # - Epoching: tách frequent vs target trials
+│   │   # - Balanced design: lấy cùng số lượng frequent = target
+│   │   # Output: processed/ folder
+│   │
+│   ├── 02_feature_extraction.py    # [FEATURE EXTRACTION LEAD]
+│   │   # - ERP features: P300 amplitude, latency
+│   │   # - Band power: delta, theta, alpha, beta, gamma
+│   │   # - Entropy measures
+│   │   # - Wavelet coefficients
+│   │   # Output: features/basic_features.csv
+│   │
+│   ├── 03_hmm_features.py          # [FEATURE EXTRACTION LEAD - EXTRA CREDIT]
+│   │   # - Sử dụng OSL-dynamics
+│   │   # - Fit HMM trên EEG timeseries
+│   │   # - Trích xuất: transition probabilities, state features
+│   │   # Output: features/hmm_features.csv
+│   │
+│   ├── 04_classification.py        # [MACHINE LEARNING LEAD]
+│   │   # - Load features (basic + HMM)
+│   │   # - Train classifiers: SVM, Random Forest, Neural Network
+│   │   # - Cross-validation (k-fold)
+│   │   # - So sánh: Basic vs HMM vs Combined features
+│   │   # - Đánh giá: accuracy, precision, recall, F1-score
+│   │   # Output: results/classification_results.csv
+│   │
+│   ├── 05_visualization.py         # [VISUALIZATION LEAD]
+│   │   # - Plot EEG signals (raw vs cleaned)
+│   │   # - Plot ERPs: frequent vs target
+│   │   # - Feature distributions
+│   │   # - Confusion matrix
+│   │   # - ROC curves
+│   │   # - HMM states visualization
+│   │   # Output: figures/ folder
+│   │
+│   └── utils.py                    # Helper functions
+│       # - load_subjects()
+│       # - balance_trials()
+│       # - save_results()
+│
+├── notebooks/                      # Jupyter notebooks cho exploration
+│   ├── EDA.ipynb                   # Khám phá dữ liệu
+│   ├── Pipeline.ipynb              # Pipeline đầy đủ từ đầu đến cuối
+│   └── HMM_Analysis.ipynb          # Chi tiết HMM (Extra Credit)
+│
+├── results/                        # Kết quả phân loại
+│   ├── classification_results.csv  # Accuracy của các models
+│   ├── feature_importance.csv      # Importance của từng feature
+│   └── hmm_comparison.txt          # So sánh có/không có HMM
+│
+├── figures/                        # Plots cho báo cáo & slides
+│   ├── erp_comparison.png          # ERP frequent vs target
+│   ├── confusion_matrix.png        # Confusion matrix
+│   ├── feature_importance.png      # Feature importance
+│   └── hmm_states.png              # HMM states (Extra Credit)
+│
+├── tests/                          # Unit tests
+│   ├── test_preprocessing.py
+│   ├── test_features.py
+│   └── test_classification.py
+│
+├── setup_env.sh                    # Script cài đặt virtual env
+├── requirements.txt                # Python packages
+├── README.md                       # Hướng dẫn sử dụng
+└── main.py                         # Pipeline chạy toàn bộ

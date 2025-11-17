@@ -1,0 +1,18 @@
+Tổng hợp toàn bộ nhiệm vụ:
+1, **Tối ưu hóa phân loại** giữa frequent trials (thử nghiệm thường xuyên) và target trials 
+(thử nghiệm mục tiêu)
+2, Sử dụng **thiết kế cân bằng**: cùng số lượng target trials và frequent trials
+3, Kiểm tra giá trị gia tăng của việc sử dụng **HMM timeseries** (Hidden Markov Model time series) 
+làm đầu vào cho bộ phân loại
+4, Code bằng **Python**
+5, Sử dụng **MNE Python**: https://mne.tools/stable/index.html
+6, Sử dụng **OSL-ephys**: https://osl-ephys.readthedocs.io/en/latest/
+7, Sử dụng **OSL-dynamics**: https://osl-dynamics.readthedocs.io/en/latest/
+8, Tải dữ liệu **oddball EEG** cho **ít nhất 5 đối tượng (subjects)**
+9, Tải OSL-ephys và OSL-dynamics, cài đặt trong **virtual environment** trên hệ thống
+10, Xử lý lọc tín hiệu, loại bỏ nhiễu (ví dụ: chớp mắt)
+11, Trích xuất đặc trưng như band power, entropy, hoặc wavelet coefficients
+12, Xây dựng bộ phân loại (ví dụ: SVM, Random Forest, hoặc mạng neural đơn giản)
+13, Tạo biểu đồ tín hiệu EEG, phân phối đặc trưng, và kết quả phân loại
+
+
